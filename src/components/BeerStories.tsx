@@ -41,7 +41,7 @@ export default function BeerStories() {
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   return (
-    <section id="beer-stories" className="-mx-4 bg-[var(--wedding-ink-2)] px-4 py-12 text-center sm:py-16" aria-labelledby="beer-stories-title">
+    <section id="beer-stories" className="-mx-4 bg-[var(--wedding-ink-2)] px-10 py-12 text-center sm:px-4 sm:py-16" aria-labelledby="beer-stories-title">
       <h2 id="beer-stories-title" className="font-rockidate text-5xl text-[var(--wedding-cream)] sm:text-6xl">Le Beer Stories</h2>
       <p className="mx-auto mt-6 max-w-3xl font-text text-base leading-8 text-[var(--wedding-cream)]/75 sm:text-lg sm:leading-9">
         Le BeerStories nascono da un’idea della sposa, che ha deciso di conservare le bottiglie più significative dei mesi di preparazione al matrimonio per trasformarle in decorazioni luminose disseminate qui e là a Cascina Reale. Aguzza la vista in location per trovarne il più possibile e leggi qui sotto la storia di ogni birretta, potrebbe esserci anche la tua! &lt;3.
