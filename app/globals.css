@@ -87,3 +87,23 @@
     color: var(--wedding-cream);
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .beer-story-card:not(.beer-story-card-open):hover {
+    border-color: var(--wedding-accent);
+    background-color: var(--wedding-accent);
+  }
+
+  .beer-story-card:not(.beer-story-card-open):hover .beer-story-number,
+  .beer-story-card:not(.beer-story-card-open):hover .beer-story-date,
+  .beer-story-card:not(.beer-story-card-open):hover .beer-story-chevron,
+  .beer-story-card:not(.beer-story-card-open):hover .beer-story-title {
+    color: var(--wedding-ink);
+  }
+
+  .beer-story-card:not(.beer-story-card-open):hover .beer-story-date {
+    text-decoration-line: underline;
+    text-decoration-color: var(--wedding-ink);
+    text-underline-offset: 4px;
+  }
+}

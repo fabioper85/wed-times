@@ -50,7 +50,7 @@ export default function BeerStories() {
         {stories.slice(0, showAllStories ? stories.length : 6).map(([number, title, date, description]) => {
           const isOpen = openStory === number;
           return (
-            <motion.article key={number} layout={!prefersReducedMotion} transition={prefersReducedMotion ? { duration: 0 } : { layout: { type: 'spring', stiffness: 300, damping: 30 } }} className={`group border-2 transition-colors duration-200 hover:border-[var(--wedding-accent)] hover:bg-[var(--wedding-accent)] ${isOpen ? 'border-[var(--wedding-accent)] bg-[var(--wedding-accent)] lg:col-span-3' : 'border-[var(--wedding-cream)]'}`}>
+            <motion.article key={number} layout={!prefersReducedMotion} transition={prefersReducedMotion ? { duration: 0 } : { layout: { type: 'spring', stiffness: 300, damping: 30 } }} className={`beer-story-card border-2 transition-colors duration-200 ${isOpen ? 'beer-story-card-open border-[var(--wedding-accent)] bg-[var(--wedding-accent)] lg:col-span-3' : 'border-[var(--wedding-cream)]'}`}>
               <motion.button
                 type="button"
                 aria-expanded={isOpen}
@@ -60,11 +60,11 @@ export default function BeerStories() {
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
               >
                 <span className="flex w-full items-center gap-3">
-                  <span className={`shrink-0 font-text text-xs font-bold tracking-[0.12em] ${isOpen ? 'text-[var(--wedding-ink)]' : 'text-[var(--wedding-amber)] group-hover:text-[var(--wedding-ink)]'}`}>{number}</span>
-                  <span className={`font-text text-xs ${isOpen ? 'text-[var(--wedding-ink)] underline decoration-[var(--wedding-ink)] underline-offset-4' : 'text-[var(--wedding-muted-dark)] group-hover:text-[var(--wedding-ink)] group-hover:underline group-hover:decoration-[var(--wedding-ink)] group-hover:underline-offset-4'}`}>{date}</span>
-                  <ChevronDown className={`ml-auto size-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[var(--wedding-ink)]' : 'text-[var(--wedding-cream)] group-hover:text-[var(--wedding-ink)]'}`} aria-hidden="true" />
+                  <span className={`beer-story-number shrink-0 font-text text-xs font-bold tracking-[0.12em] ${isOpen ? 'text-[var(--wedding-ink)]' : 'text-[var(--wedding-amber)]'}`}>{number}</span>
+                  <span className={`beer-story-date font-text text-xs ${isOpen ? 'text-[var(--wedding-ink)] underline decoration-[var(--wedding-ink)] underline-offset-4' : 'text-[var(--wedding-muted-dark)]'}`}>{date}</span>
+                  <ChevronDown className={`beer-story-chevron ml-auto size-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[var(--wedding-ink)]' : 'text-[var(--wedding-cream)]'}`} aria-hidden="true" />
                 </span>
-                <span className={`line-clamp-2 w-full font-text text-base font-bold sm:text-lg ${isOpen ? 'text-[var(--wedding-ink)]' : 'text-[var(--wedding-cream)] group-hover:text-[var(--wedding-ink)]'}`}>{title}</span>
+                <span className={`beer-story-title line-clamp-2 w-full font-text text-base font-bold sm:text-lg ${isOpen ? 'text-[var(--wedding-ink)]' : 'text-[var(--wedding-cream)]'}`}>{title}</span>
               </motion.button>
               <div id={`beer-story-${number.replace('/', '-')}`} hidden={!isOpen} className={`px-4 pb-5 font-text text-base leading-7 sm:px-5 ${isOpen ? 'text-[var(--wedding-ink)]' : 'text-[var(--wedding-muted-dark)]'}`}>
                 <p className="sm:max-w-3xl">{description}</p>
